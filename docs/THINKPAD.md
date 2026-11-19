@@ -20,7 +20,7 @@
    - 開発機で `pwsh -NoProfile -File tools/pack-ime.ps1` を実行すると `dist/romaji-slm-ime-<日付>-<hash>.zip`（約 170 MB）ができる。2026-10-18 時点の最新は `dist/romaji-slm-ime-20261018-37899b2.zip`。
    - 中のコードは使わず、モデルだけを使うので、古い zip でもよい。
 
-3. **clone したフォルダで準備のスクリプトを流す。**
+3. **clone したフォルダで準備のスクリプトを流す。**（PowerShell 7 を入れる前なので Windows PowerShell で流す）
 
    ```
    powershell -NoProfile -ExecutionPolicy Bypass -File ime\setup-follower.ps1 -Models <zip のパス>
@@ -71,7 +71,7 @@
 2. ThinkPad に写して展開する。**AC 電源につなぎ、ほかのアプリを閉じる。**
 3. 展開したフォルダの `bench.cmd` をダブルクリックする。初回は uv・Python・CPU 版 torch・onnxruntime の取得で数分、ONNX の書き出しに 20〜40 秒。
    測るのは 8 通りで 30 分前後。測っている間は触らない。
-   - 早く済ませたいときは、PowerShell で `powershell -ExecutionPolicy Bypass -File tools\thinkpad-bench.ps1 -Quick`（3 通り、10 分前後）。
+   - 早く済ませたいときは、PowerShell で `pwsh -ExecutionPolicy Bypass -File tools\thinkpad-bench.ps1 -Quick`（PowerShell 7 が無い PC では `powershell`）（3 通り、10 分前後）。
    - 流れだけ確かめるときは `-Smoke`（数値は使わない）。
 4. 終わると `bench-out\results.md` ができ、クリップボードにも入る。開発機のセッションに貼る。
 

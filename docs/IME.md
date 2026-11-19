@@ -106,7 +106,7 @@ ThinkPad で上から順になぞる手順書は [THINKPAD.md](THINKPAD.md)。
 
 1. `git clone https://github.com/morikawa976321/romaji-slm.git`（置き場所は任意）。
 2. 開発機で作った配布 zip（`tools/pack-ime.ps1`）を ThinkPad に写す。Git に入れていないモデル（辞書・読みの LM・zenz）を、ここから一度だけ取る。
-3. clone したフォルダで `powershell -NoProfile -ExecutionPolicy Bypass -File ime\setup-follower.ps1 -Models <zip のパス>` を実行する。
+3. clone したフォルダで（PowerShell 7 を入れる前なので Windows PowerShell で流す）`powershell -NoProfile -ExecutionPolicy Bypass -File ime\setup-follower.ps1 -Models <zip のパス>` を実行する。
    - PowerShell 7 と uv が無ければ入れる（PowerShell 7 は winget。管理者の確認が出ることがある）。
    - モデルを写し、`ime.ini` に `pull=main` を書き、組み立て・自己試験・起動まで行う。
    - GPU が無いので torch は CPU 版になる（組み立てのたびに CPU 版の lock を作り直す）。
@@ -132,7 +132,7 @@ ThinkPad で上から順になぞる手順書は [THINKPAD.md](THINKPAD.md)。
 - ユーザー辞書と利用履歴の振り返りは PC ごと。振り返り（ops-daily）はこのデスクトップでだけ動く。ThinkPad の辞書を揃えたいときは、`user_dict.tsv` を写す。
 - 本人の語彙の表（`%LOCALAPPDATA%\romaji-slm\corpus\vocab.tsv`、docs/CORPUS.md）も PC ごと。作るのはこのデスクトップ（材料と SudachiPy がある）で、
   ThinkPad で使うときは同じ場所へ写す。無ければ書き分けの点を使わないのと同じ。
-- 試しに別のフォルダへ入れるとき: `powershell -ExecutionPolicy Bypass -File app\ime\install-zip.ps1 -Target <フォルダ> -NoShortcuts -NoLaunch`。`-NoShortcuts` を付けないと、今のショートカットを上書きする。
+- 試しに別のフォルダへ入れるとき: `pwsh -ExecutionPolicy Bypass -File app\ime\install-zip.ps1 -Target <フォルダ> -NoShortcuts -NoLaunch`。`-NoShortcuts` を付けないと、今のショートカットを上書きする。
 
 ## 仕組み
 

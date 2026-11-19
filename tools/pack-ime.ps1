@@ -3,7 +3,7 @@
 #   pwsh -NoProfile -File tools/pack-ime.ps1 [-HfHome <HF_HOME>] [-OutDir dist]
 #
 # 出力: dist/romaji-slm-ime-<yyyymmdd>-<短いハッシュ>.zip
-#   install.cmd           ダブルクリックで入れる（app\ime\install-zip.ps1 を Windows PowerShell で呼ぶ）
+#   install.cmd           ダブルクリックで入れる（app\ime\install-zip.ps1 を pwsh、無ければ Windows PowerShell で呼ぶ）
 #   RomajiSlmIme.exe      トレイアプリ（ime/build.ps1 でビルド済み）
 #   app\                  HEAD のコード・辞書と読みの LM・zenz-v3.1-small のキャッシュ（models\hf）・CPU 版 torch の uv.lock
 # - torch は CPU 版（ThinkPad に NVIDIA の GPU は無い）。pack-trial.ps1 と同じく pyproject の index を whl/cpu に差し替えて
@@ -43,13 +43,15 @@ Expand-Archive -Force $zip0 $app
 Remove-Item $zip0
 if (Test-Path (Join-Path $app 'eval/out')) { Remove-Item -Recurse -Force (Join-Path $app 'eval/out') }
 Set-Content -NoNewline -Encoding utf8NoBOM (Join-Path $app 'VERSION') "$hash $((Get-Date).ToString('yyyy-MM-dd'))"
-# install-zip.ps1 は Windows PowerShell 5.1 で読まれるので UTF-8 BOM を付け直す（git archive は BOM を付けない）
+# install-zip.ps1 は pwsh が無い PC では Windows PowerShell 5.1 で読まれるので UTF-8 BOM を付け直す（git archive は BOM を付けない）
 $iz = Join-Path $app 'ime/install-zip.ps1'
 [IO.File]::WriteAllText($iz, [IO.File]::ReadAllText($iz), (New-Object System.Text.UTF8Encoding($true)))
 # cmd.exe は UTF-8 の日本語を読めないので、install.cmd は ASCII だけの起動役にする（trial/run.cmd と同じ）
 Set-Content -Encoding ascii (Join-Path $stage 'install.cmd') @'
 @echo off
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0app\ime\install-zip.ps1" %*
+set "PSH=powershell"
+where pwsh >nul 2>nul && set "PSH=pwsh"
+%PSH% -NoProfile -ExecutionPolicy Bypass -File "%~dp0app\ime\install-zip.ps1" %*
 pause
 '@
 

@@ -3,7 +3,7 @@
 #   pwsh -NoProfile -File tools/pack-bench.ps1 [-HfHome <HF_HOME>] [-OutDir dist]
 #
 # 出力: dist/romaji-slm-bench-<yyyymmdd>-<短いハッシュ>.zip
-#   bench.cmd              ダブルクリックで測る（tools\thinkpad-bench.ps1 を Windows PowerShell で呼ぶ）
+#   bench.cmd              ダブルクリックで測る（tools\thinkpad-bench.ps1 を pwsh、無ければ Windows PowerShell で呼ぶ）
 #   core\ eval\ ...        HEAD のコード（未コミットの変更は入らない）
 #   models\                辞書と読みの LM、zenz-v3.1-small のキャッシュ（models\hf）
 # - torch は CPU 版（ONNX の書き出しにだけ使う。変換は ONNX Runtime 版）。pack-ime.ps1 と同じく pyproject の index を
@@ -39,7 +39,9 @@ $tb = Join-Path $stage 'tools/thinkpad-bench.ps1'
 # cmd.exe は UTF-8 の日本語を読めないので ASCII だけの起動役にする（trial/run.cmd と同じ）
 Set-Content -Encoding ascii (Join-Path $stage 'bench.cmd') @'
 @echo off
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\thinkpad-bench.ps1" %*
+set "PSH=powershell"
+where pwsh >nul 2>nul && set "PSH=pwsh"
+%PSH% -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\thinkpad-bench.ps1" %*
 pause
 '@
 
