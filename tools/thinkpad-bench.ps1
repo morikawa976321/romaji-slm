@@ -6,7 +6,7 @@
 # 常駐入力が GPU の無い機械で使う ONNX Runtime 版を測る。1 件の変換の内訳（eval.parity_speed、スレッド数を振る）と、
 # 常駐入力の実際の形（候補ウィンドウの別の書き方つき・左文脈 60 字）で打鍵から 1 位が出るまでの待ち（eval.ime_sim）。
 # 結果を bench-out\results.md にまとめてクリップボードに入れる。所要は 30 分前後（-Quick で 10 分前後）。
-# Windows PowerShell 5.1 から呼ばれるので UTF-8 BOM を付けておく（BOM 無しだと日本語を ANSI として読む）。
+# pwsh が無い PC では Windows PowerShell 5.1 から呼ばれるので UTF-8 BOM を付けておく（BOM 無しだと日本語を ANSI として読む）。
 
 param(
     [switch]$Quick,
